@@ -30,7 +30,7 @@ loop do
 
   count += 1
 
-  yabm.msleep 10_000
+  sleep 10
 end
 
 rescue => e

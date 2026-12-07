@@ -21,7 +21,7 @@ rtl.udpinit
 
 loop do
    rtl.print "."
-   rtl.msleep 1_000
+   sleep 1
    rtl.udpsend(dist, 514, "Hello", 5)
 end
 

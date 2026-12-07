@@ -13,7 +13,7 @@ yabm.print yabm.getaddress + "\r\n"
   
 ntpaddr = yabm.lookup("ntp.nict.jp")
 yabm.sntp(ntpaddr)
-yabm.msleep 3_000
+sleep 3
 
 d = YABMTIME.new
 
@@ -23,7 +23,7 @@ loop do
   now = 0x7fffffff + yabm.now
   date = d.mkstr now + 9 * 60 * 60
   yabm.print date + "\r\n"
-  yabm.msleep 60_000
+  sleep 60
 end
     
 rescue => e

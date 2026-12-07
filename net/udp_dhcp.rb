@@ -20,7 +20,7 @@ rtl.udpbind(7000)
 i = 0
 loop do
   rtl.print "."
-  rtl.msleep(500)
+  usleep 500_000
   udpstr = rtl.udprecv()
   if udpstr.length != 0 then
     rtl.print udpstr

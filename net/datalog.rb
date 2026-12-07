@@ -29,7 +29,7 @@ yabm.netstart(addr, mask, gw, dns)
 #ntpaddr = yabm.lookup("ntp.nict.jp")
 ntpaddr = "10.0.1.18"
 yabm.sntp(ntpaddr)
-yabm.msleep 3_000
+sleep 3
 
 yabm.httpsvrinit
 yabm.httpsvrbind(8080)
@@ -87,7 +87,7 @@ loop do
     count = 0
   end
 
-  yabm.msleep(1000)
+  sleep 1
   t = b.readTemperature
   tstr = (t / 10).to_s + "." + (t % 10).to_s
   sum = sum + t
@@ -95,7 +95,7 @@ loop do
 
   yabm.print tstr + " "
 
-  yabm.msleep 60_000
+  sleep 60
 end
 
 rescue => e

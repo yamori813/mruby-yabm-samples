@@ -23,7 +23,7 @@ yabm.netstart(addr, mask, gw, dns)
 
 ntpaddr = yabm.lookup("ntp.nict.jp")
 yabm.sntp(ntpaddr)
-yabm.msleep 3_000
+sleep 3
 
 yabm.httpsvrinit
 yabm.httpsvrbind(8080)
@@ -36,7 +36,7 @@ loop do
   html = html_bdy1 + date + html_bdy2
   res = http_hdr1 + html.length.to_s + http_hdr2 + html
   yabm.httpsvrsetres(res, res.length)
-  yabm.msleep 60_000
+  sleep 60
 end
 
 rescue => e
