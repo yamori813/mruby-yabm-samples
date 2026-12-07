@@ -25,10 +25,10 @@ begin
     2.times do
       reg = 1 << i
       yabm.gpiosetdat(reg)
-      yabm.msleep(2_000)
+      sleep 2
       reg = 0
       yabm.gpiosetdat(reg)
-      yabm.msleep(2_000)
+      sleep 2
     end
     i += 1
     i = 0 if i == 16

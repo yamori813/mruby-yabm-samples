@@ -42,16 +42,16 @@ class I2CEPROM
 
   def write str
     @y.i2cwrite(ROMADDR, 0, 0x40)
-      @y.msleep(20)
+      usleep 20_000
     arr = str.split("")
     i = 1
     for ch in arr do
       @y.i2cwrite(ROMADDR, i, ch.ord)
-      @y.msleep(20)
+      usleep 20_000
       i = i + 1
     end
     @y.i2cwrite(ROMADDR, i, 0)
-    @y.msleep(20)
+    usleep 20_000
   end
 end
 
@@ -59,19 +59,19 @@ class I2CLCD
   def initialize yabm
     @y = yabm
     @y.i2cwrite(LCDADDR, [0x38, 0x39, 0x14, 0x70, 0x56, 0x6c])
-    @y.msleep(200)
+    usleep 200_000
     @y.i2cwrite(LCDADDR, [0x38, 0x0d, 0x01])
-    @y.msleep(10)
+    usleep 10_000
   end
 
   def clear
     @y.i2cwrite(LCDADDR, [0x00, 0x01])
-    @y.msleep(100)
+    usleep 100_000
   end
 
   def next
     @y.i2cwrite(LCDADDR, [0x00, 0xc0])
-    @y.msleep(100)
+    usleep 100_000
   end
 
   def print str
@@ -118,7 +118,7 @@ tmpstr = ""
 
 restore = rom.read
 
-yabm.msleep(100)
+usleep 100_000
 
 if restore.length != 0 && restore[0] == 0x40 then
   lcd.clear
@@ -128,7 +128,7 @@ end
 laststr = ""
 loop do
   yabm.print "."
-  yabm.msleep(500)
+  usleep 500_000
   udpstr = yabm.udprecv()
   if udpstr.length != 0 then
      lcd.clear

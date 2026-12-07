@@ -48,7 +48,7 @@ begin
     lx = bh.getLightLevel
     yabm.print count.to_s + ' '
     yabm.print pointstr(lx, 2) + "\r\n"
-    yabm.msleep(1000 * interval)
+    sleep interval
     count += 1
   end
 rescue StandardError => e

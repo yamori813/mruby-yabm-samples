@@ -30,7 +30,7 @@ loop do
     reg = (reg | 0x7c7c) & ~(1 << (val + 0xa))
   end
   rtl.gpiosetdat(reg)
-  rtl.msleep(100)
+  usleep 100_000
   i = i + 1
 end
 

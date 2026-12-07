@@ -66,10 +66,10 @@ loop do
   yabm.print " "
   val = val & ~SYSTEM_LED
   yabm.gpiosetdat(val)
-  yabm.msleep(500)
+  usleep 500_000
   val = val | SYSTEM_LED
   yabm.gpiosetdat(val)
-  yabm.msleep(500)
+  usleep 500_000
 end
 
 rescue => e

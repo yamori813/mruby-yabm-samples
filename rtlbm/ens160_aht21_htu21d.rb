@@ -49,7 +49,7 @@ begin
     yabm.print "#{astr}, "
     astr = arr[2].to_s
     yabm.print "#{astr}\r\n"
-    yabm.msleep 60_000
+    sleep 60
   end
 
 rescue StandardError => e

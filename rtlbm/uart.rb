@@ -11,7 +11,7 @@ rtl = YABM.new
 
 i = 0
 loop do
-  yabm.msleep 500
+  sleep 500_000
   uartstr = rtl.readuart()
   if uartstr.length != 0 then
     rtl.print uartstr

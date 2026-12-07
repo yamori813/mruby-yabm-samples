@@ -37,7 +37,7 @@ begin
 
     yabm.netstartdhcp
 
-    yabm.msleep 2_000
+    sleep 2
     yabm.print "IP address : #{yabm.getaddress}\r\n"
 
     ntpaddr = yabm.lookup('ntp.nict.jp')
@@ -92,9 +92,9 @@ begin
 
     # ThingSpeak Free account need at intervals over 15 sec.
     if NONET
-      yabm.msleep(5_000)
+      sleep 5
     else
-      yabm.msleep(20_000)
+      sleep 20
     end
   end
 rescue StandardError => e

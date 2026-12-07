@@ -36,7 +36,7 @@ begin
   loop do
     str = pointstr(h.getCelsiusHundredths, 2)
     yabm.print "#{str}, "
-    yabm.msleep 10_000
+    sleep 10
   end
 rescue StandardError => e
   yabm.print e.to_s

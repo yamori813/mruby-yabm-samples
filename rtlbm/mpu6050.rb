@@ -61,13 +61,13 @@ begin
     reg = reg & ~curled
     yabm.gpiosetdat(reg)
 
-    yabm.msleep(2_000)
+    sleep 2
 
     reg = yabm.gpiogetdat()
     reg = reg | curled
     yabm.gpiosetdat(reg)
 
-    yabm.msleep(1_000)
+    sleep 1
 
   end
 

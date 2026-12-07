@@ -20,7 +20,7 @@ i = 0
 loop do
   rtl.print "."
 
-  rtl.msleep 200
+  usleep 200_000
 
   ports.each{|port|
     m = rtl.getmib(port, YABM::MIB_IN, YABM::MIB_IFINOCTETS)

@@ -41,7 +41,7 @@ begin
 
     ledoff yabm
 
-    yabm.msleep(10_000)
+    sleep 10
 
   end
 

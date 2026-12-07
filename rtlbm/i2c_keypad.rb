@@ -18,19 +18,19 @@ class I2CLCD
   def initialize yabm
     @y = yabm
     @y.i2cwrite(LCDADDR, [0x38, 0x39, 0x14, 0x70, 0x56, 0x6c])
-    @y.msleep(200)
+    usleep 200_000
     @y.i2cwrite(LCDADDR, [0x38, 0x0d, 0x01])
-    @y.msleep(10)
+    usleep 10_000
   end
 
   def clear
     @y.i2cwrite(LCDADDR, [0x00, 0x01])
-    @y.msleep(100)
+    usleep 100_000
   end
 
   def next
     @y.i2cwrite(LCDADDR, [0x00, 0xc0])
-    @y.msleep(100)
+    usleep 100_000
   end
 
   def print str

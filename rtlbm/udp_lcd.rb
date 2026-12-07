@@ -41,9 +41,9 @@ rtl.i2cinit(SCL, SDA, 10)
 tmpstr = ""
 
 rtl.i2cwrite(LCDADDR, [0x38, 0x39, 0x14, 0x70, 0x56, 0x6c])
-rtl.msleep(200)
+usleep 200_000
 rtl.i2cwrite(LCDADDR, [0x38, 0x0d, 0x01])
-rtl.msleep(10)
+usleep 10_000
 
 restore = []
 
@@ -60,7 +60,7 @@ for addr in 0..127 do
   end
 end
 
-rtl.msleep(100)
+usleep 100_000
 
 if restore[0] == 0x40 then
   rtl.print "*"
@@ -71,7 +71,7 @@ end
 i = 0
 loop do
   rtl.print "."
-  rtl.msleep(500)
+  usleep 500_000
   udpstr = rtl.udprecv()
   if udpstr.length != 0 then
     rtl.i2cwrite(LCDADDR, [0x00, 0x01])
@@ -85,7 +85,7 @@ loop do
       i = 0
       for num in lcdcmd do
         rtl.i2cwrite(ROMADDR, i, num)
-        rtl.msleep(20)
+        usleep 20_000
         i = i + 1
       end
       rtl.i2cwrite(ROMADDR, i, 0)

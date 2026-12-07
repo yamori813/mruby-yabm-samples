@@ -14,7 +14,7 @@ end
 
 def blink yabm
   ledon yabm
-  yabm.msleep 100
+  usleep 100_000
   ledoff yabm
 end
 
@@ -36,12 +36,12 @@ str = "mruby on yet another bare metal"
 loop do
   sum = 0
   interval.each do |n|
-    yabm.msleep n * 1000 - 100
+    sleep n
     blink yabm
     yabm.print "."
     sum += n
   end
-  yabm.msleep 1000
+  sleep 1
   sum += 1
   yabm.print sum.to_s
 # do something
