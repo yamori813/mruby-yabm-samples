@@ -5,7 +5,7 @@ yabm = YABM.new
 count = 0
 
 loop do
-  sleep(1)
+  sleep 1
   yabm.print "*"
   count += 1
   if count % 10 == 0
