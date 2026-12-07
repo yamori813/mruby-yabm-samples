@@ -78,6 +78,6 @@ class HTU21D
   def getHumidityPercent
     arr = @y.i2cread(HTU21ADDR, 3, HTU21_READ_HUMIDITY_W_HOLD_COMMAND)
     rhcode = (arr[0] << 8) | arr[1]
-    (125 * rhcode) / 65_536 - 6
+    ((125 * rhcode) / 65_536) - 6
   end
 end

@@ -1,7 +1,7 @@
 #
 # mruby on YABM script
 #
-# HTU21D sample code 
+# HTU21D sample code
 # need compile with module subroutine file
 # need i2c/htu21d_c.rb i2c/lcd_c.rb
 #
@@ -45,7 +45,7 @@ begin
     lcd.home
     usleep 5_000
     temp = h.getCelsiusHundredths
-    str = pointstr(temp, 2) + "C"
+    str = "#{pointstr(temp, 2)}C"
     yabm.print "#{str},"
     i = 0
     lcd.print ' ' # ???
@@ -55,7 +55,7 @@ begin
       i += 1
     end
     rh = h.getHumidityPercent
-    str = rh.to_s + "%"
+    str = "#{rh}%"
     yabm.print "#{str} "
     lcd.print ' ' # ???
     usleep 5_000
@@ -68,7 +68,7 @@ begin
       i += 1
     end
     ledoff yabm
-    for num in 0..4 do
+    (0..4).each do |num|
       lcd.home
       usleep 5_000
       lcd.next
@@ -76,7 +76,6 @@ begin
       lcd.bou num
       sleep 4
     end
-
   end
 rescue StandardError => e
   yabm.print e.to_s
