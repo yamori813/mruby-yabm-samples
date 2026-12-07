@@ -44,7 +44,7 @@ class HTU21D
 
   def reset
     @y.i2cwrite(HTU21ADDR, HTU21_RESET_COMMAND)
-    @y.msleep 15
+    usleep 15_000
   end
 
   def htu21_read_serial_number

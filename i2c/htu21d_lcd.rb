@@ -38,12 +38,12 @@ begin
   lcd.setcgram
 
   #  lcd.print "SN: #{h.htu21_read_serial_number}"
-  #  yabm.msleep 5_000
+  #  sleep 5
 
   loop do
     ledon yabm
     lcd.home
-    yabm.msleep 5
+    usleep 5_000
     temp = h.getCelsiusHundredths
     str = pointstr(temp, 2) + "C"
     yabm.print "#{str},"
@@ -58,9 +58,9 @@ begin
     str = rh.to_s + "%"
     yabm.print "#{str} "
     lcd.print ' ' # ???
-    yabm.msleep 5
+    usleep 5_000
     lcd.next
-    yabm.msleep 5
+    usleep 5_000
     i = 0
     rstr = str.rjust(8, ' ')
     while i < rstr.length
@@ -70,11 +70,11 @@ begin
     ledoff yabm
     for num in 0..4 do
       lcd.home
-      yabm.msleep 5
+      usleep 5_000
       lcd.next
-      yabm.msleep 5
+      usleep 5_000
       lcd.bou num
-      yabm.msleep 4_000
+      sleep 4
     end
 
   end
