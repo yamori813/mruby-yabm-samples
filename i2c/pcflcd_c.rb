@@ -48,22 +48,22 @@ class I2CPCFLCD
     @y.i2cwrite(LCDADDR, [0x00, 0x04, 0x00])
     @y.i2cwrite(LCDADDR, [0x28, 0x2c, 0x28])
 
-    @y.msleep(10)
+    usleep 10_000
   end
 
   def clear
     cmdwrite(0x01)
-    @y.msleep(100)
+    usleep 100_000
   end
 
   def home
     cmdwrite(0x02)
-    @y.msleep(100)
+    usleep 100_000
   end
 
   def next
     cmdtwrite(0xc0)
-    @y.msleep(100)
+    usleep 100_000
   end
 
   def putc(c)

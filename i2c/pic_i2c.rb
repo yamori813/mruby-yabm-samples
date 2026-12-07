@@ -48,7 +48,7 @@ begin
     ledon yabm
 
     yabm.i2cwrite(PICADDR, 0, 0)
-    yabm.msleep 100
+    usleep 100_000
     for addr in 0..2 do
       arr[addr] = yabm.i2cread(PICADDR, 1, addr)
     end
@@ -60,7 +60,7 @@ begin
     yabm.print val.to_s + " " + crc.to_s(16).rjust(2, '0') + "\r\n"
 
     ledoff yabm
-    yabm.msleep interval * 1000
+    sleep interval
     count += 1
   end
 

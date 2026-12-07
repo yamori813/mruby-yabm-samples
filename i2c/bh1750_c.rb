@@ -27,9 +27,9 @@ class BH1750
   def setMTreg(mtreg)
     @mtreg = mtreg
     @y.i2cwrite(@addr, [0x40 | (@mtreg >> 5)])
-    @y.msleep(200)
+    usleep 200_000
     @y.i2cwrite(@addr, [0x60 | (@mtreg & 0x1f)])
-    @y.msleep(200)
+    usleep 200_000
   end
 
   def setMeasurement(mode)
@@ -45,10 +45,10 @@ class BH1750
     if @meas == ONE_TIME_HIGH_RES_MODE ||
        @meas == ONE_TIME_HIGH_RES_MODE_2
       @y.i2cwrite(@addr, [@meas])
-      @y.msleep(120 * @mtreg / 69)
+      usleep 120_000 * @mtreg / 69
     elsif @meas == ONE_TIME_LOW_RES_MODE
       @y.i2cwrite(@addr, [@meas])
-      @y.msleep(16 * @mtreg / 69)
+      usleep 16_000 * @mtreg / 69
     end
     bharr = @y.i2cread(@addr, 2)
     val = (bharr[0] << 8) | bharr[1]

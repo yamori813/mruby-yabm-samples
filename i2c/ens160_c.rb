@@ -22,7 +22,7 @@ class ENS160
     @y = yabm
     @y.i2cwrite(ENS160ADDR, [OPMODE, OPMODE_IDLE])
     # wait for Normal operation at Status
-    @y.msleep 100 while @y.i2cread(ENS160ADDR, 1, [DATA_STATUS]) & 0x0c != 0
+    usleep 100_000 while @y.i2cread(ENS160ADDR, 1, [DATA_STATUS]) & 0x0c != 0
   end
 
   def id
@@ -43,7 +43,7 @@ class ENS160
     arr = @y.i2cread(ENS160ADDR, 2, [DATA_RH])
     rh = (arr[1] << 8) | arr[0]
     @y.i2cwrite(ENS160ADDR, [OPMODE, OPMODE_STANDERD])
-    @y.msleep 10_000 while @y.i2cread(ENS160ADDR, 1, [DATA_STATUS]) & 0x02 == 0
+    sleep 10 while @y.i2cread(ENS160ADDR, 1, [DATA_STATUS]) & 0x02 == 0
     aqi = @y.i2cread(ENS160ADDR, 1, [DATA_AQI])
     arr = @y.i2cread(ENS160ADDR, 2, [DATA_TVOC])
     tvoc = (arr[1] << 8) | arr[0]

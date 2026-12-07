@@ -11,12 +11,12 @@ class AHT21
   def initialize(yabm)
     @y = yabm
     @y.i2cwrite(AHT21ADDR, AHT21_INIT_COMMAND)
-    @y.msleep 100
+    usleep 100_000
   end
 
   def sensorRead
     @y.i2cwrite(AHT21ADDR, AHT21_READ_COMMAND)
-    @y.msleep 80
+    usleep 80_000
     arr = @y.i2cread(AHT21ADDR, 7)
     humidity = (arr[1] << 12) | (arr[2] << 4) | (arr[3] >> 4)
     humidity *= 100

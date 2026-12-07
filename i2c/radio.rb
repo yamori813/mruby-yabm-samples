@@ -20,7 +20,7 @@ begin
   yabm.print id.to_s
 
   loop do
-    yabm.msleep(3_000)
+    sleep 3
   end
 rescue StandardError => e
   yabm.print e.to_s

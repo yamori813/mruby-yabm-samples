@@ -55,14 +55,14 @@ class SI7021
   #   end
 
   def getCelsiusHundredths
-    @y.msleep(1) while @y.i2cchk(SIADDR) == 0
+    usleep 1_000 while @y.i2cchk(SIADDR) == 0
     if USEHOLD
       siarr = @y.i2cread(SIADDR, 3, [TRIG_T_MEASUREMENT_HM])
     else
       @y.i2cwrite(SIADDR, [TRIG_T_MEASUREMENT_POLL])
       c = 0
       loop do
-        @y.msleep(10)
+        usleep 10_000
         siarr = @y.i2cread(SIADDR, 3)
         break unless siarr.nil?
 
@@ -78,14 +78,14 @@ class SI7021
   end
 
   def getHumidityPercent
-    @y.msleep(1) while @y.i2cchk(SIADDR) == 0
+    usleep 1_000 while @y.i2cchk(SIADDR) == 0
     if USEHOLD
       siarr = @y.i2cread(SIADDR, 3, [TRIG_RH_MEASUREMENT_HM])
     else
       @y.i2cwrite(SIADDR, [TRIG_RH_MEASUREMENT_POLL])
       c = 0
       loop do
-        @y.msleep(10)
+        usleep 10_000
         siarr = @y.i2cread(SIADDR, 3)
         break unless siarr.nil?
 

@@ -7,7 +7,7 @@ class MPL115
 
   def initialize(yabm)
     @y = yabm
-    @y.msleep(1) while @y.i2cchk(MPLADDR) == 0
+    usleep 1_000 while @y.i2cchk(MPLADDR) == 0
     @a0 = (@y.i2cread(MPLADDR, 1, 0x04) << 8) | @y.i2cread(MPLADDR, 1, 0x05)
     @b1 = (@y.i2cread(MPLADDR, 1, 0x06) << 8) | @y.i2cread(MPLADDR, 1, 0x07)
     @b2 = (@y.i2cread(MPLADDR, 1, 0x08) << 8) | @y.i2cread(MPLADDR, 1, 0x09)
@@ -71,9 +71,9 @@ class MPL115
   end
 
   def readPressure
-    @y.msleep(1) while @y.i2cchk(MPLADDR) == 0
+    usleep 1_000 while @y.i2cchk(MPLADDR) == 0
     @y.i2cwrite(MPLADDR, 0x12, 0x01)
-    @y.msleep(10)
+    usleep 10_000
     padc = (@y.i2cread(MPLADDR, 1, 0x00) << 8) | @y.i2cread(MPLADDR, 1, 0x01)
     tadc = (@y.i2cread(MPLADDR, 1, 0x02) << 8) | @y.i2cread(MPLADDR, 1, 0x03)
 

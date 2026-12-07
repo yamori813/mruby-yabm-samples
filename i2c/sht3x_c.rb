@@ -28,22 +28,22 @@ class SHT3x
   end
   def getStatus
     @y.i2cwrite(SHTADDR, 0xf3, 0x2d)
-    @y.msleep(100)
+    usleep 100_000
     arr = @y.i2cread(SHTADDR, 3)
     return (arr[0] << 8) | arr[1]
   end
   def getCelsiusAndHumidity
     while @y.i2cchk(SHTADDR) == 0 do
-      @y.msleep(1)
+      usleep 1_000
     end
     @y.i2cwrite(SHTADDR, 0x24, 0x00)
-    @y.msleep(500)
+    usleep 500_000
     while 1 do
       arr = @y.i2cread(SHTADDR, 6)
       if arr then
         break
       end
-      @y.msleep(1)
+      usleep 1_000
     end
     t = ((arr[0] << 8) | arr[1]) * 17500 / 65535 - 4500
     h = ((arr[3] << 8) | arr[4]) * 10000 / 65535

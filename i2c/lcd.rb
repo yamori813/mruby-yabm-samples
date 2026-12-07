@@ -22,7 +22,7 @@ begin
   i = 0
   loop do
     yabm.print '.'
-    yabm.msleep(500)
+    usleep 500_000
     if i < str1.length
       lcd.print str1[i]
     else
@@ -32,14 +32,14 @@ begin
     lcd.next if i == str1.length
     next unless i == str1.length + str2.length
 
-    yabm.msleep(1_000)
+    sleep 1
     5.times do
       ledon yabm
-      yabm.msleep(200)
+      usleep 200_000
       ledoff yabm
-      yabm.msleep(200)
+      usleep 200_000
     end
-    yabm.msleep(3_000)
+    sleep 3
     lcd.clear
     i = 0
   end

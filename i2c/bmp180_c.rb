@@ -46,9 +46,9 @@ class BMP180
   end
 
   def readTemperature
-    @y.msleep(1) while @y.i2cchk(BMPADDR) == 0
+    usleep 1_000 while @y.i2cchk(BMPADDR) == 0
     @y.i2cwrite(BMPADDR, 0xf4, 0x2e)
-    @y.msleep(5)
+    usleep 5_000
     ut = read16 0xf6
     #    @y.print ut.to_s + " "
 
@@ -67,7 +67,7 @@ class BMP180
 
   def readPressure
     @y.i2cwrite(BMPADDR, 0xf4, 0x34 + (@oss << 6))
-    @y.msleep(PRESSURE_WAIT[@oss])
+    usleep PRESSURE_WAIT[@oss] * 1000
     up = readup
     #    @y.print up.to_s + " "
 
