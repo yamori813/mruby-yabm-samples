@@ -7,20 +7,20 @@ MORSE_NUM = ['01111', '00111', '00011', '00001', '00000', '10000', '11000', '111
 
 MORSE_ALPH = ['01', '1000', '1010', '100', '0', '0010', '110', '0000', '00', '0111', '101', '0100', '11', '10', '111', '0110', '1101', '010', '000', '1', '001', '0001', '011', '1001', '1011', '1100']
 
-LEN = 70
+LEN = 70 * 1000
 
 def morus(yabm, str)
   i = 0
   while i < str.length
     ledon yabm
     if str[i] == '0'
-      yabm.msleep LEN
+      usleep LEN
     else
-      yabm.msleep LEN * 3
+      usleep LEN * 3
     end
     ledoff yabm
     i += 1
-    yabm.msleep LEN
+    usleep LEN
   end
 end
 
@@ -34,7 +34,7 @@ loop do
   i = 0
   while i < str.length
     if str[i] == ' '
-      yabm.msleep LEN * 7
+      usleep LEN * 7
     elsif str[i] >= 'a' && str[i] <= 'z'
       morus yabm, MORSE_ALPH[str[i].ord - 'a'.ord]
     else
@@ -42,5 +42,5 @@ loop do
     end
     i += 1
   end
-  yabm.msleep 3_000
+  sleep 3
 end
