@@ -38,7 +38,7 @@ loop do
     yabm.print " " + res.status.to_s
   end
   yabm.print "\n"
-  yabm.msleep(INTERVAL * 1000)
+  sleep INTERVAL
 end
 
 rescue => e

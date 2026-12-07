@@ -45,9 +45,9 @@ loop do
   if count % 100 == 0 then
     yabm.sntp(ntpaddr)
 # this is not correct work beause of jiffies back to 0 by snmp
-    yabm.msleep 10_000
+    sleep 10
   end
-  yabm.msleep interval * 1000
+  sleep interval
 #  yabm.watchdogreset
 end
 
