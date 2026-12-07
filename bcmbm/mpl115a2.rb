@@ -131,10 +131,10 @@ loop do
   yabm.gpiosetdat(reg & ~LED10)
 
   while yabm.i2cchk(MPLADDR) == 0
-    yabm.msleep(1)
+    usleep 1_000
   end
   yabm.i2cwrite(MPLADDR, 0x12, 0x01)
-  yabm.msleep(100)
+  usleep 100_000
 
   padc = yabm.i2cread(MPLADDR, 1, 0x00) << 8 | yabm.i2cread(MPLADDR, 1, 0x01)
   tadc = yabm.i2cread(MPLADDR, 1, 0x02) << 8 | yabm.i2cread(MPLADDR, 1, 0x03)
@@ -161,7 +161,7 @@ loop do
   reg = yabm.gpiogetdat
   yabm.gpiosetdat(reg | LED10)
 
-  yabm.msleep(1000 * interval)
+  sleep interval
   count += 1
 end
 

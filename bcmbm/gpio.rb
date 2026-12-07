@@ -16,7 +16,7 @@ count = 0
 last = yabm.gpiogetdat
 
 loop do
-  yabm.msleep(100)
+  usleep 100_000
   val = yabm.gpiogetdat
   if val != last
     b = bit((val - last).abs)

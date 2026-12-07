@@ -14,15 +14,15 @@ begin
   loop do
     str = 'Hello mruby'
     yabm.print str, 1
-    yabm.msleep 5_000
+    sleep 5
 
     yabm.print LF, 1
     str = 'on bcmbm'
     yabm.print str, 1
-    yabm.msleep 5_000
+    sleep 5
 
     yabm.print CLEAR, 1
-    yabm.msleep 3_000
+    sleep 3
   end
 rescue StandardError => e
   yabm.print e.to_s

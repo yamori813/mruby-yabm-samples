@@ -31,7 +31,7 @@ loop do
 
     yabm.print led.to_s + " "
     yabm.gpiosetdat(led)
-    yabm.msleep(5000)
+    sleep 5
     yabm.print "input: " + yabm.gpiogetdat.to_s
   }
   yabm.print "\r\n"

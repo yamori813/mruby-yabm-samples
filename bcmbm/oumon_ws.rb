@@ -151,7 +151,7 @@ loop do
 
   yabm.watchdogreset
 
-  yabm.msleep(1000 * MEASINTERVAL)
+  sleep MEASINTERVAL
 end
 
 rescue => e

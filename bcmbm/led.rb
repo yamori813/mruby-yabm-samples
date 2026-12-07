@@ -16,10 +16,10 @@ loop do
     5.times {
       yabm.print "1"
       yabm.gpiosetdat(1 << n)
-      yabm.msleep(1000)
+      sleep 1
       yabm.print "0"
       yabm.gpiosetdat(0)
-      yabm.msleep(1000)
+      sleep 1
     }
 
     yabm.print "\r\n"

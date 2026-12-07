@@ -15,12 +15,12 @@ begin
   loop do
     str = 'あいうえお'
     yabm.print str, 1
-    yabm.msleep 5_000
+    sleep 5
 
     yabm.print LF, 1
     str = 'abcdef12345'
     yabm.print str, 1
-    yabm.msleep 5_000
+    sleep 5
 
     yabm.print LF, 1
     str = '洋酒といえば、誰でも最初に思い'
@@ -28,10 +28,10 @@ begin
     yabm.print LF, 1
     str = '浮かべるのがウイスキー。'
     yabm.print str, 1
-    yabm.msleep 10_000
+    sleep 10
 
     yabm.print CLEAR, 1
-    yabm.msleep 3_000
+    sleep 3
   end
 rescue StandardError => e
   yabm.print e.to_s
