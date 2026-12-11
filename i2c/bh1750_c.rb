@@ -51,6 +51,8 @@ class BH1750
       usleep 16_000 * @mtreg / 69
     end
     bharr = @y.i2cread(@addr, 2)
+    return if bharr.nil?
+
     val = (bharr[0] << 8) | bharr[1]
     if @meas == CONTINUOUS_HIGH_RES_MODE_2 ||
        @meas == ONE_TIME_HIGH_RES_MODE_2

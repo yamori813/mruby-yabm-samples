@@ -39,17 +39,24 @@ class ENS160
 
   def getData
     arr = @y.i2cread(ENS160ADDR, 2, [DATA_T])
+    return if arr.nil?
+
     t = (arr[1] << 8) | arr[0]
     arr = @y.i2cread(ENS160ADDR, 2, [DATA_RH])
+    return if arr.nil?
+
     rh = (arr[1] << 8) | arr[0]
+
     @y.i2cwrite(ENS160ADDR, [OPMODE, OPMODE_STANDERD])
     sleep 10 while @y.i2cread(ENS160ADDR, 1, [DATA_STATUS]) & 0x02 == 0
     aqi = @y.i2cread(ENS160ADDR, 1, [DATA_AQI])
-    arr = @y.i2cread(ENS160ADDR, 2, [DATA_TVOC])
-    tvoc = (arr[1] << 8) | arr[0]
-    arr = @y.i2cread(ENS160ADDR, 2, [DATA_ECO2])
-    eco2 = (arr[1] << 8) | arr[0]
+    tarr = @y.i2cread(ENS160ADDR, 2, [DATA_TVOC])
+    earr = @y.i2cread(ENS160ADDR, 2, [DATA_ECO2])
     @y.i2cwrite(ENS160ADDR, [OPMODE, OPMODE_IDLE])
+    return unless !aqi.nil? && !tarr.nil? && !earr.nil?
+
+    tvoc = (tarr[1] << 8) | tarr[0]
+    eco2 = (earr[1] << 8) | earr[0]
     [aqi, tvoc, eco2, t, rh]
   end
 end

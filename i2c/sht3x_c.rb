@@ -38,15 +38,10 @@ class SHT3x
     end
     @y.i2cwrite(SHTADDR, 0x24, 0x00)
     usleep 500_000
-    while 1 do
-      arr = @y.i2cread(SHTADDR, 6)
-      if arr then
-        break
-      end
-      usleep 1_000
-    end
+    arr = @y.i2cread(SHTADDR, 6)
+    return if arr.nil?
     t = ((arr[0] << 8) | arr[1]) * 17500 / 65535 - 4500
     h = ((arr[3] << 8) | arr[4]) * 10000 / 65535
-    return t, h
+    [t, h]
   end
 end

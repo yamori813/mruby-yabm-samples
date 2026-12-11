@@ -74,9 +74,11 @@ class MPL115
     usleep 1_000 while @y.i2cchk(MPLADDR) == 0
     @y.i2cwrite(MPLADDR, 0x12, 0x01)
     usleep 10_000
-    padc = (@y.i2cread(MPLADDR, 1, 0x00) << 8) | @y.i2cread(MPLADDR, 1, 0x01)
-    tadc = (@y.i2cread(MPLADDR, 1, 0x02) << 8) | @y.i2cread(MPLADDR, 1, 0x03)
+    arr = @y.i2cread(MPLADDR, 4, 0x00)
+    return if arr.nil?
 
+    padc = (arr[0] << 8) | arr[1]
+    tadc = (arr[2] << 8) | arr[3]
     pcomp = calculatePCompShort(padc, tadc, @a0, @b1, @b2, @c12)
     pressure = ((pcomp * 1041) >> 14) + 800
     frec = ((pressure & 0xf) * 1000) / 16

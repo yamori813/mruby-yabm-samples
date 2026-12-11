@@ -18,6 +18,7 @@ class AHT21
     @y.i2cwrite(AHT21ADDR, AHT21_READ_COMMAND)
     usleep 80_000
     arr = @y.i2cread(AHT21ADDR, 7)
+    return if arr.nil?
     humidity = (arr[1] << 12) | (arr[2] << 4) | (arr[3] >> 4)
     humidity *= 100
     humidity /= 0x100000
