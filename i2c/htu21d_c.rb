@@ -69,6 +69,8 @@ class HTU21D
     #     @y.msleep(HTU21_TEMPERATURE_CONVERSION_TIME_T_14b_RH_12b/1000)
     #     arr = @y.i2cread(HTU21ADDR, 3)
     arr = @y.i2cread(HTU21ADDR, 3, HTU21_READ_TEMPERATURE_W_HOLD_COMMAND)
+    return if arr.nil?
+
     tempcode = (arr[0] << 8) | arr[1]
     crc = htu21_crc tempcode
     @y.print "crc error #{arr[2]},#{crc} " if crc != arr[2]
@@ -77,6 +79,8 @@ class HTU21D
 
   def getHumidityPercent
     arr = @y.i2cread(HTU21ADDR, 3, HTU21_READ_HUMIDITY_W_HOLD_COMMAND)
+    return if arr.nil?
+
     rhcode = (arr[0] << 8) | arr[1]
     ((125 * rhcode) / 65_536) - 6
   end

@@ -45,27 +45,29 @@ begin
     lcd.home
     usleep 5_000
     temp = h.getCelsiusHundredths
-    str = "#{pointstr(temp, 2)}C"
-    yabm.print "#{str},"
-    i = 0
-    lcd.print ' ' # ???
-    rstr = str.rjust(8, ' ')
-    while i < rstr.length
-      lcd.print rstr[i]
-      i += 1
-    end
     rh = h.getHumidityPercent
-    str = "#{rh}%"
-    yabm.print "#{str} "
-    lcd.print ' ' # ???
-    usleep 5_000
-    lcd.next
-    usleep 5_000
-    i = 0
-    rstr = str.rjust(8, ' ')
-    while i < rstr.length
-      lcd.print rstr[i]
-      i += 1
+    if !temp.nil? && !rh.nil?
+      str = "#{pointstr(temp, 2)}C"
+      yabm.print "#{str},"
+      i = 0
+      lcd.print ' ' # ???
+      rstr = str.rjust(8, ' ')
+      while i < rstr.length
+        lcd.print rstr[i]
+        i += 1
+      end
+      str = "#{rh}%"
+      yabm.print "#{str} "
+      lcd.print ' ' # ???
+      usleep 5_000
+      lcd.next
+      usleep 5_000
+      i = 0
+      rstr = str.rjust(8, ' ')
+      while i < rstr.length
+        lcd.print rstr[i]
+        i += 1
+      end
     end
     ledoff yabm
     (0..4).each do |num|
