@@ -3,7 +3,6 @@
 #
 
 class BMP180
-
   OSS_ULTRA_LOW_POWER = 0
   OSS_STANDARD = 1
   OSS_HIGH_RESOLUTION = 2
@@ -13,18 +12,24 @@ class BMP180
   PRESSURE_WAIT = [5, 8, 14, 26]
 
   def readup
-    msb = @y.i2cread(BMPADDR, 1, 0xf6)
-    lsb = @y.i2cread(BMPADDR, 1, 0xf7)
-    xlsb = @y.i2cread(BMPADDR, 1, 0xf8)
-    ((msb << 16) + (lsb << 8) + xlsb) >> (8 - @oss)
+    arr = @y.i2cread(BMPADDR, 3, [0xf6])
+    return if arr.nil?
+
+    ((arr[0] << 16) + (arr[1] << 8) + arr[2]) >> (8 - @oss)
   end
 
   def readu16(addr)
-    (@y.i2cread(BMPADDR, 1, addr) << 8) | @y.i2cread(BMPADDR, 1, addr + 1)
+    arr = @y.i2cread(BMPADDR, 2, [addr])
+    return if arr.nil?
+
+    (arr[0] << 8) | arr[1]
   end
 
   def read16(addr)
-    val = (@y.i2cread(BMPADDR, 1, addr) << 8) | @y.i2cread(BMPADDR, 1, addr + 1)
+    arr = @y.i2cread(BMPADDR, 2, [addr])
+    return if arr.nil?
+
+    val = (arr[0] << 8) | arr[1]
     val -= 0x10000 if val >= 0x8000
     val
   end
@@ -50,6 +55,8 @@ class BMP180
     @y.i2cwrite(BMPADDR, 0xf4, 0x2e)
     usleep 5_000
     ut = read16 0xf6
+    return if ut.nil?
+
     #    @y.print ut.to_s + " "
 
     # calculate true temperature
@@ -69,6 +76,8 @@ class BMP180
     @y.i2cwrite(BMPADDR, 0xf4, 0x34 + (@oss << 6))
     usleep PRESSURE_WAIT[@oss] * 1000
     up = readup
+    return if up.nil?
+
     #    @y.print up.to_s + " "
 
     b6 = @b5 - 4000

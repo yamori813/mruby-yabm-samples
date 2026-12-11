@@ -7,7 +7,7 @@
 
 def pointstr(p, c)
   if p == 0
-    '0.' + ('0' * c)
+    "0.#{'0' * c}"
   elsif p.abs < 10**c
     l = c - p.abs.to_s.length + 1
     s = p.to_s.insert(p < 0 ? 1 : 0, '0' * l)
@@ -18,7 +18,6 @@ def pointstr(p, c)
 end
 
 begin
-
   yabm = YABM.new
 
   gpioinit(yabm)
@@ -28,23 +27,22 @@ begin
   b = BMP180.new yabm, BMP180::OSS_STANDARD
 
   loop do
-
     ledon yabm
 
     t = b.readTemperature
-    tstr = pointstr(t, 1)
-    yabm.print tstr + " "
-
     p = b.readPressure
+    next if t.nil? && p.nil?
+
+    tstr = pointstr(t, 1)
+    yabm.print "#{tstr} "
+
     pstr = pointstr(p, 2)
-    yabm.print pstr + "\r\n "
+    yabm.print "#{pstr}\r\n"
 
     ledoff yabm
 
     sleep 10
-
   end
-
-rescue => e
+rescue StandardError => e
   yabm.print e.to_s
 end
