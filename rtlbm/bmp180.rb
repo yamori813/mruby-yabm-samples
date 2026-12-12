@@ -31,13 +31,15 @@ begin
 
     t = b.readTemperature
     p = b.readPressure
-    next if t.nil? && p.nil?
+    if !t.nil? && !p.nil?
 
-    tstr = pointstr(t, 1)
-    yabm.print "#{tstr} "
+      tstr = pointstr(t, 1)
+      yabm.print "#{tstr} "
 
-    pstr = pointstr(p, 2)
-    yabm.print "#{pstr}\r\n"
+      pstr = pointstr(p, 2)
+      yabm.print "#{pstr}\r\n"
+
+    end
 
     ledoff yabm
 
