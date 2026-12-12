@@ -17,7 +17,7 @@ begin
     yabm.print "start http #{count}\r\n"
 
     # http://httpbin.org/ip
-    head = "GET /ip HTTP/1.1\r\nHost: #{host}\r\n\r\n"
+    head = "GET /ip HTTP/1.0\r\nHost: #{host}\r\n\r\n"
     res = yabm.http(ip, 80, head)
     yabm.print res
 

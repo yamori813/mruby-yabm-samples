@@ -22,7 +22,7 @@ begin
     yabm.print "start https #{count}\r\n"
 
     # https://httpbin.org/ip
-    head = "GET /ip HTTP/1.1\r\nHost: #{host}\r\n\r\n"
+    head = "GET /ip HTTP/1.0\r\nHost: #{host}\r\n\r\n"
     res = yabm.https(host, ip, 443, head)
     yabm.print res
 
