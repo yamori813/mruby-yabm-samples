@@ -1,38 +1,35 @@
 begin
+  yabm = YABM.new
 
-yabm = YABM.new
+  yabm.netstartdhcp
 
-yabm.netstartdhcp
+  yabm.print "mruby-yabm https test\r\n"
 
-yabm.print "mruby-yabm https test" + "\r\n"
+  ntpsvr = 'ntp.nict.jp'
+  ntpaddr = yabm.lookup(ntpsvr)
+  yabm.print "#{ntpsvr}:#{ntpaddr}\r\n"
+  yabm.sntp(ntpaddr)
 
-ntpsvr = "ntp.nict.jp"
-ntpaddr = yabm.lookup(ntpsvr)
-yabm.print ntpsvr + ":" + ntpaddr + "\r\n"
-yabm.sntp(ntpaddr)
+  host = 'httpbin.org'
 
-host = "httpbin.org"
+  ip = yabm.lookup(host)
 
-ip = yabm.lookup(host)
+  yabm.print "#{host}:#{ip}\r\n"
 
-yabm.print host + ":" + ip + "\r\n"
+  count = 1
 
-count = 1
+  loop do
+    yabm.print "start https #{count}\r\n"
 
-loop do
+    # https://httpbin.org/ip
+    head = "GET /ip HTTP/1.1\r\nHost: #{host}\r\n\r\n"
+    res = yabm.https(host, ip, 443, head)
+    yabm.print res
 
-  yabm.print "start https " + count.to_s + "\r\n"
+    count += 1
 
-# https://httpbin.org/ip
-  head = "GET /ip HTTP/1.1\r\nHost: " + host + "\r\n\r\n"
-  res = yabm.https(host, ip, 443, head)
-  yabm.print res
-
-  count += 1
-
-  sleep 10
-end
-
-rescue => e
+    sleep 10
+  end
+rescue StandardError => e
   yabm.print e.to_s
 end
