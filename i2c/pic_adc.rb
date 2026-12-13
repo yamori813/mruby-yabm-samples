@@ -2,7 +2,7 @@
 # mruby on YABM script
 #
 # PIC12F1822 I2C slave read sample script
-# [0] ADC Hi, [1] ACD Lo, [2], CRC
+# [0] ADC Hi, [1] ADC Lo, [2], CRC
 # thingspeak channel update by HomeSpotCube
 # need sub_hsc.rb
 #
