@@ -6,9 +6,6 @@
 
 # GPIO I2C Pin (SW12)
 
-SCL = 2
-SDA = 11
-
 HOURS = (24 * 3)
 
 begin
