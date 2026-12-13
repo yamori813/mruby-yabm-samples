@@ -7,11 +7,6 @@
 # need sub_hsc.rb
 #
 
-# GPIO I2C Pin (SW12)
-
-SCL = 2
-SDA = 11
-
 PICADDR = 4
 
 def chkcrc dat, n
